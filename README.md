@@ -21,7 +21,7 @@ Ringkasan Temuan
 - Medium: Kerentanan yang memberikan dampak moderat atau memerlukan interaksi maupun kondisi tertentu seperti mengarahkan korban membuka tautan pengalihan ke situs eksternal, paparan informasi terbatas, atau kelemahan yang dampaknya bergantung pada kontrol keamanan lain. Bug Open Redirection pada temuan ini berada pada tingkat Medium.
 - Low: Kerentanan dengan dampak kecil atau bersifat informasional maupun kelemahan minor yang sulit dimanfaatkan secara mandiri tanpa kerentanan pendukung lain.
 
-Kesimpulan Tingkat Keparahan Temuan: Bug Open Redirection pada endpoint `/redirect?to=` diklasifikasikan sebagai Medium karena penyerang dapat memanfaatkan tautan pengalihan menuju tujuan eksternal dan memerlukan interaksi pengguna untuk membuka tautan tersebut, dengan dampak yang bergantung pada konteks penggunaan tautan serta rekayasa sosial.
+Kesimpulan Tingkat Keparahan Temuan: Bug Open Redirection pada endpoint `/redirect?to=` diklasifikasikan sebagai Low karena penyerang dapat memanfaatkan tautan pengalihan menuju tujuan eksternal dan memerlukan interaksi pengguna untuk membuka tautan tersebut, dengan dampak yang bergantung pada konteks penggunaan tautan serta rekayasa sosial.
 
 ## Catatan Teknis dan Rekognisi
 
