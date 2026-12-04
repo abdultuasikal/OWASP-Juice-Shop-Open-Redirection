@@ -8,7 +8,7 @@ Dokumentasi pengujian kerentanan Open Redirection pada endpoint `/redirect?to=` 
 Ringkasan Temuan
 
 - Jenis Kerentanan: Open Redirection / Unvalidated Redirects and Forwards (CWE-601)
-- Tingkat Keparahan Bug Ini: Medium
+- Tingkat Keparahan Bug Ini: Low
 - Aplikasi Target: OWASP Juice Shop (`http://172.17.0.1:3000`)
 - Endpoint dan Parameter Terdampak: `GET /redirect?to=` (parameter kueri `to`)
 - Payload Bukti Konsep: `https://github.com/tuasikal?pwned=https://github.com/juice-shop/juice-shop`
@@ -18,10 +18,10 @@ Ringkasan Temuan
 
 - Critical: Kerentanan yang memungkinkan kompromi sistem secara penuh atau dampak luas tanpa interaksi pengguna yang kompleks, seperti Remote Code Execution (RCE) langsung pada server atau akses data sensitif skala besar secara luas.
 - High: Kerentanan yang memberikan dampak besar terhadap kerahasiaan, integritas, atau ketersediaan data dan akun pengguna, seperti eksfiltrasi data sensitif, bypass autentikasi kritis, atau akses tidak sah berskala luas.
-- Medium: Kerentanan yang memberikan dampak moderat atau memerlukan interaksi maupun kondisi tertentu seperti mengarahkan korban membuka tautan pengalihan ke situs eksternal, paparan informasi terbatas, atau kelemahan yang dampaknya bergantung pada kontrol keamanan lain. Bug Open Redirection pada temuan ini berada pada tingkat Medium.
-- Low: Kerentanan dengan dampak kecil atau bersifat informasional maupun kelemahan minor yang sulit dimanfaatkan secara mandiri tanpa kerentanan pendukung lain.
+- Medium: Kerentanan yang memberikan dampak moderat atau memerlukan interaksi maupun kondisi tertentu seperti XSS atau akses objek tidak sah terbatas yang dampaknya bergantung pada kontrol keamanan lain.
+- Low: Kerentanan dengan dampak kecil atau kelemahan seperti pengalihan URL terbuka mandiri (standalone open redirect) yang membutuhkan interaksi korban membuka tautan tanpa kebocoran token atau data sensitif secara langsung. Bug Open Redirection pada temuan ini berada pada tingkat Low.
 
-Kesimpulan Tingkat Keparahan Temuan: Bug Open Redirection pada endpoint `/redirect?to=` diklasifikasikan sebagai Low karena penyerang dapat memanfaatkan tautan pengalihan menuju tujuan eksternal dan memerlukan interaksi pengguna untuk membuka tautan tersebut, dengan dampak yang bergantung pada konteks penggunaan tautan serta rekayasa sosial.
+Kesimpulan Tingkat Keparahan Temuan: Bug Open Redirection pada endpoint `/redirect?to=` diklasifikasikan sebagai Low karena bersifat pengalihan URL eksternal mandiri yang membutuhkan interaksi pengguna untuk membuka tautan dan tidak secara langsung mengekspos token sesi maupun data sensitif pengguna.
 
 ## Catatan Teknis dan Rekognisi
 
@@ -38,4 +38,16 @@ Kesimpulan Tingkat Keparahan Temuan: Bug Open Redirection pada endpoint `/redire
 
 - Screenshot_2026-12-01_05_52_25.png: Tampilan antarmuka OWASP Juice Shop pada `http://172.17.0.1:3000` di peramban Firefox.
 - Screenshot_2026-12-01_05_52_30.png: Tab Proxy Intercept pada Burp Suite Professional yang menangkap permintaan `GET / HTTP/1.1` ke `172.17.0.1:3000`.
-- Screenshot_202
+- Screenshot_2026-12-01_05_52_30(1).png: Tampilan lanjutan tab Proxy Intercept pada Burp Suite Professional untuk permintaan `GET / HTTP/1.1` ke `172.17.0.1:3000`.
+- Screenshot_2026-12-01_05_53_03.png: Tab Repeater pada Burp Suite Professional yang menampilkan permintaan dasar `GET / HTTP/1.1` dan respons `HTTP/1.1 200 OK`.
+- Screenshot_2026-12-01_05_53_36.png: Tab Repeater pada Burp Suite Professional untuk `GET /redirect?to=https://github.com/tuasikal?pwned=https://github.com/juice-shop/juice-shop` yang mengembalikan `HTTP/1.1 302 Found` beserta header `Location`.
+- Screenshot_2026-12-01_05_53_50.png: Output terminal Kali Linux menggunakan `curl -I` terhadap `http://172.17.0.1:3000/redirect?to=https://github.com/tuasikal?pwned=https://github.com/juice-shop/juice-shop` yang menampilkan status `302 Found` dan header `Location`.
+- Screenshot_2026-12-01_05_54_02.png: Tampilan peramban Firefox setelah pengalihan terbuka mengarah ke halaman `github.com/tuasikal?pwned=https://github.com/juice-shop/juice-shop`.
+
+## Referensi
+
+- Status CVE: Tidak Berlaku (Tidak ada ID CVE yang ditetapkan karena OWASP Juice Shop adalah aplikasi pelatihan yang sengaja dibuat rentan, sehingga temuan dipetakan ke klasifikasi kerentanan standar dibandingkan CVE perangkat lunak tertentu)
+- CWE-601: URL Redirection to Untrusted Site ('Open Redirect') (https://cwe.mitre.org/data/definitions/601.html)
+- OWASP Unvalidated Redirects and Forwards Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
+- OWASP Testing Guide: Testing for Client-side URL Redirect (https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/04-Testing_for_Client-side_URL_Redirect)
+- Dokumentasi OWASP Juice Shop (https://pwning.owasp-juice.shop/)
